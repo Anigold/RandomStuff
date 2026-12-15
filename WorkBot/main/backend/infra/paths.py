@@ -37,3 +37,6 @@ STORE_FILES_DIR  = INFRA_FILE_STORAGE_DIR / 'stores'
 # ||            SECRETS             ||
 # ====================================
 CREDENTIALS_DIR    = BASE_DIR / 'config' / 'secrets'
+GOOGLE_CREDENTIALS_DIR = CREDENTIALS_DIR / 'google'
+GOOGLE_CREDENTIALS = GOOGLE_CREDENTIALS_DIR / 'credentials.json'
+GMAIL_READ_TOKEN = GOOGLE_CREDENTIALS_DIR / 'gmail_read_token.json'
