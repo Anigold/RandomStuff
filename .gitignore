@@ -1,1 +1,6 @@
 *.env
+
+# WorkBot local credentials and OAuth tokens
+/WorkBot/main/config/secrets/
+.env.*
+!.env.example

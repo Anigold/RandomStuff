@@ -6,8 +6,8 @@ Use Python 3.10+ in the same environment as WorkBot. From WorkBot/main run
 ## One-time setup
 
 1. Follow Google's [Python quickstart](https://developers.google.com/workspace/gmail/api/quickstart/python) through enabling Gmail API, configuring OAuth consent and creating a Desktop app client. For an external app in testing, add your account as a test user.
-2. Save the downloaded OAuth client JSON as ~/.workbot/gmail/credentials.json (Windows uses %USERPROFILE%\.workbot\gmail\credentials.json). Create the folder first. Keep this folder private to your OS user and outside Git.
-3. Run `python -m backend.adapters.emailer.gmail_handler` on a machine with a browser and authorize the intended mailbox. The script stores token.json alongside credentials.json and checks inbox access. Read-only access covers the whole mailbox. Filters limit queries only.
+2. From `WorkBot/main`, create `config/secrets/google/` and save the OAuth desktop client as `credentials.json` there. Each worktree has its own ignored secrets directory. Restrict access to your OS account. If upgrading from the earlier PR version, copy only `~/.workbot/gmail/credentials.json` here and authorize again. The old token is left untouched.
+3. Run `python -m backend.adapters.emailer.gmail_handler` on a machine with a browser and authorize the intended mailbox. The script stores `gmail_read_token.json` alongside credentials.json and checks inbox access. Read-only access covers the whole mailbox. Filters limit queries only.
 4. Use the same OS account for subsequent runs. The client refreshes expired access tokens when possible. If authorization expires or is revoked, rerun step 3. No credentials are included.
 
 ## Vendor mail example

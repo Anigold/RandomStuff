@@ -9,6 +9,9 @@ from backend.adapters.emailer.gmail_handler import GmailHandler, parse_message
 
 class Tests(unittest.TestCase):
     def setUp(self):
+        logger = patch("backend.infra.logger.Logger.get_logger")
+        logger.start()
+        self.addCleanup(logger.stop)
         self.client = GmailHandler(MagicMock())
         self.api = self.client.messages
         self.pages = self.api.list.return_value.execute
@@ -25,6 +28,14 @@ class Tests(unittest.TestCase):
         from tempfile import TemporaryDirectory
         with TemporaryDirectory() as directory, self.assertRaisesRegex(RuntimeError, "authorize"):
             GmailHandler.connect(directory)
+
+    def test_reader_uses_worktree_secrets(self):
+        from backend.infra.paths import BASE_DIR, GOOGLE_CREDENTIALS, GMAIL_READ_TOKEN
+        from inspect import signature
+        folder = BASE_DIR / "config" / "secrets" / "google"
+        self.assertEqual(signature(GmailHandler.connect).parameters["directory"].default, folder)
+        self.assertEqual(GOOGLE_CREDENTIALS, folder / "credentials.json")
+        self.assertEqual(GMAIL_READ_TOKEN, folder / "gmail_read_token.json")
 
     def test_body(self):
         m = parse_message(self.data)

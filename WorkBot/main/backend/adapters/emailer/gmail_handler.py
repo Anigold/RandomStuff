@@ -8,11 +8,10 @@ from email.parser import BytesParser
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from backend.infra.paths import GMAIL_DIRECTORY
+from backend.infra.paths import GOOGLE_CREDENTIALS_DIR, GOOGLE_CREDENTIALS, GMAIL_READ_TOKEN
 from backend.infra.logger import Logger
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
-DEFAULT_DIR = GMAIL_DIRECTORY
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,7 @@ class GmailHandler:
         self.logger.info("Read-only Gmail client initialized.")
 
     @classmethod
-    def connect(cls, directory=DEFAULT_DIR, *, interactive=False):
+    def connect(cls, directory=GOOGLE_CREDENTIALS_DIR, *, interactive=False):
         from google.auth.transport.requests import Request
         from google.oauth2.credentials import Credentials
         from google_auth_oauthlib.flow import InstalledAppFlow
@@ -54,10 +53,10 @@ class GmailHandler:
 
         directory = Path(directory).expanduser()
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-        token = directory / "token.json"
+        token = directory / GMAIL_READ_TOKEN.name
         if interactive:
             flow = InstalledAppFlow.from_client_secrets_file(
-                str(directory / "credentials.json"), SCOPES
+                str(directory / GOOGLE_CREDENTIALS.name), SCOPES
             )
             creds = flow.run_local_server(host="127.0.0.1", port=0, prompt="consent")
         else:
