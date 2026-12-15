@@ -37,3 +37,4 @@ STORE_FILES_DIR  = INFRA_FILE_STORAGE_DIR / 'stores'
 # ||            SECRETS             ||
 # ====================================
 CREDENTIALS_DIR    = BASE_DIR / 'config' / 'secrets'
+GMAIL_DIRECTORY = Path.home() / '.workbot' / 'gmail'
